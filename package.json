@@ -1,0 +1,28 @@
+{
+  "name": "@openclaw/openclaw-monitor",
+  "version": "2026.3.24",
+  "private": true,
+  "description": "OpenClaw runtime monitor plugin",
+  "type": "module",
+  "files": [
+    "index.ts",
+    "openclaw.plugin.json",
+    "src/**/*"
+  ],
+  "devDependencies": {
+    "openclaw": "workspace:*"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.24"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

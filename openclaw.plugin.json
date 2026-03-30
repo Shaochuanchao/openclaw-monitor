@@ -1,0 +1,55 @@
+{
+  "id": "openclaw-monitor",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "capturePromptText": {
+        "type": "boolean",
+        "default": false
+      },
+      "captureToolPayloadText": {
+        "type": "boolean",
+        "default": false
+      },
+      "captureLlmPayloadFiles": {
+        "type": "boolean",
+        "default": false
+      },
+      "captureDiagnosticLogs": {
+        "type": "boolean",
+        "default": true
+      },
+      "optimizeFutureTranscriptWrites": {
+        "type": "boolean",
+        "default": false
+      },
+      "httpEnabled": {
+        "type": "boolean",
+        "default": true
+      },
+      "recentTraceWindowMs": {
+        "type": "integer",
+        "minimum": 1000,
+        "default": 120000
+      },
+      "retentionDays": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 14
+      },
+      "cleanupIntervalMs": {
+        "type": "integer",
+        "minimum": 60000,
+        "default": 3600000
+      },
+      "dbPath": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenClaw Monitor</title>
+  <link rel="stylesheet" href="__OPENCLAW_MONITOR_BASE_PATH__/assets/app.css?v=__OPENCLAW_MONITOR_ASSET_VERSION__" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-topline">
+        <div class="hero-kicker" data-i18n="hero.kicker">Gateway Observability</div>
+        <div class="hero-live" id="hero-live">Awaiting snapshot</div>
+      </div>
+      <div class="hero-copy">
+        <h1 data-i18n="hero.title">OpenClaw Monitor</h1>
+        <p data-i18n="hero.subtitle">Inspect the last 24 hours of runs, findings, latency hotspots, and token-heavy objects without leaving the gateway.</p>
+      </div>
+      <div class="feature-banners" id="feature-banners"></div>
+      <div class="hero-strip" id="hero-strip"></div>
+      <div class="toolbar">
+        <button id="refresh" data-i18n="common.refresh">Refresh</button>
+      </div>
+      <div class="meta" id="status">Loading monitor data...</div>
+    </section>
+
+    <section class="detail-route" id="detail-route">
+      <article class="card wide">
+        <header><h2 id="detail-heading" data-i18n="detail.title">Detail</h2><span class="meta" id="detail-meta" data-i18n="detail.meta">focused inspection</span></header>
+        <div class="body" id="detail-content"></div>
+      </article>
+    </section>
+
+    <div class="layout">
+      <nav class="sidebar">
+        <div class="sidebar-title" data-i18n="nav.title">Navigate</div>
+        <div class="tabs">
+        <button type="button" class="secondary tab-button active" data-tab-target="overview" data-i18n="tab.overview">Overview</button>
+        <button type="button" class="secondary tab-button" data-tab-target="execution" data-i18n="tab.execution">Execution</button>
+        <button type="button" class="secondary tab-button" data-tab-target="explore" data-i18n="tab.explore">Explore</button>
+        <button type="button" class="secondary tab-button" data-tab-target="settings" data-i18n="tab.settings">Settings</button>
+        </div>
+      </nav>
+
+      <div>
+    <section class="grid tab-panel active" data-tab-panel="overview">
+      <article class="card wide" id="overview-card">
+        <header><h2 data-i18n="tab.overview">Overview</h2><span class="meta" data-i18n="overview.meta">24h summary, what looks expensive, and what to fix next</span></header>
+        <div class="body">
+          <div class="overview-grid">
+            <div class="overview-stack">
+              <div class="section-stack">
+                <h3 class="section-heading" data-i18n="overview.keyMetrics">Key Metrics</h3>
+                <div class="stats metrics" id="summary-stats"></div>
+              </div>
+              <div class="section-stack">
+                <h3 class="section-heading" data-i18n="overview.hotspots">Hotspots</h3>
+                <div class="spotlight-grid" id="hotspot-spotlights"></div>
+              </div>
+            </div>
+            <div class="overview-stack">
+              <div class="section-stack">
+                <h3 class="section-heading" data-i18n="overview.next">What To Look At Next</h3>
+                <div class="list" id="recommendations"></div>
+              </div>
+              <div class="section-stack">
+                <h3 class="section-heading" data-i18n="overview.latencySignals">Latency Signals</h3>
+                <div class="list" id="latency-signals"></div>
+              </div>
+              <div class="section-stack">
+                <h3 class="section-heading" data-i18n="overview.runtimeStatus">Runtime Status</h3>
+                <div class="mini-grid" id="status-stats"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide" id="status-card">
+        <header><h2 data-i18n="overview.retention">Retention And Cleanup</h2><span class="meta" data-i18n="overview.retentionMeta">plugin runtime and cleanup history</span></header>
+        <div class="body">
+          <div class="list" id="cleanup-stats" style="margin-top:16px"></div>
+        </div>
+      </article>
+
+      <article class="card half">
+        <header><h2 data-i18n="overview.hotspotAgents">Hotspot Agents</h2><span class="meta" data-i18n="overview.hotspotAgentsMeta">slowest recent groups</span></header>
+        <div class="body"><div class="list" id="hotspot-agents"></div></div>
+      </article>
+
+      <article class="card half">
+        <header><h2 data-i18n="overview.hotspotModels">Hotspot Models</h2><span class="meta" data-i18n="overview.hotspotModelsMeta">heaviest recent groups</span></header>
+        <div class="body"><div class="list" id="hotspot-models"></div></div>
+      </article>
+
+      <article class="card half">
+        <header><h2 data-i18n="overview.noisySessions">Noisy Sessions</h2><span class="meta" data-i18n="overview.noisySessionsMeta">sessions producing the most findings</span></header>
+        <div class="body"><div class="list" id="hotspot-sessions"></div></div>
+      </article>
+    </section>
+
+    <section class="grid tab-panel" data-tab-panel="execution">
+      <article class="card wide">
+        <header><h2 data-i18n="tab.execution">Execution</h2><span class="meta" data-i18n="execution.meta">recent runs and optimization signals</span></header>
+        <div class="body">
+          <div class="subtabs">
+            <button type="button" class="secondary subtab-button active" data-subtab-target="execution" data-subtab-panel="runs" data-i18n="execution.runs">Runs</button>
+            <button type="button" class="secondary subtab-button" data-subtab-target="execution" data-subtab-panel="findings" data-i18n="execution.findings">Findings</button>
+          </div>
+
+          <div class="grid subtab-panel active" data-subtab-owner="execution" data-subtab-name="runs">
+            <article class="card half">
+              <header><h2 data-i18n="execution.runTrends">Recent Run Trends</h2><span class="meta" data-i18n="execution.runTrendsMeta">average latency, average tokens, and per-run bars</span></header>
+              <div class="body"><div class="list" id="run-trends"></div></div>
+            </article>
+
+            <article class="card wide" id="runs-card">
+              <header><h2 data-i18n="execution.recentRuns">Recent Runs</h2><span class="meta" data-i18n="execution.recentRunsMeta">latest model executions</span></header>
+              <div class="body"><div class="list" id="runs-list"></div></div>
+            </article>
+          </div>
+
+          <div class="grid subtab-panel" data-subtab-owner="execution" data-subtab-name="findings">
+            <article class="card wide" id="findings-card">
+              <header><h2 data-i18n="execution.recentFindings">Recent Findings</h2><span class="meta" data-i18n="execution.recentFindingsMeta">latest optimization signals</span></header>
+              <div class="body"><div class="list" id="findings-list"></div></div>
+            </article>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid tab-panel" data-tab-panel="explore">
+      <article class="card wide">
+        <header><h2 data-i18n="tab.explore">Explore</h2><span class="meta" data-i18n="explore.meta">aggregate objects and recent conversations</span></header>
+        <div class="body">
+          <div class="subtabs">
+            <button type="button" class="secondary subtab-button active" data-subtab-target="explore" data-subtab-panel="agents" data-i18n="explore.agents">Agents</button>
+            <button type="button" class="secondary subtab-button" data-subtab-target="explore" data-subtab-panel="models" data-i18n="explore.models">Models</button>
+            <button type="button" class="secondary subtab-button" data-subtab-target="explore" data-subtab-panel="sessions" data-i18n="explore.sessions">Sessions</button>
+          </div>
+
+          <div class="grid subtab-panel active" data-subtab-owner="explore" data-subtab-name="agents">
+            <article class="card wide" id="agents-card">
+              <header><h2 data-i18n="explore.agents">Agents</h2><span class="meta" data-i18n="explore.aggregateMeta">24h aggregate objects</span></header>
+              <div class="body"><div class="list" id="agents-list"></div></div>
+            </article>
+          </div>
+
+          <div class="grid subtab-panel" data-subtab-owner="explore" data-subtab-name="models">
+            <article class="card wide" id="models-card">
+              <header><h2 data-i18n="explore.models">Models</h2><span class="meta" data-i18n="explore.aggregateMeta">24h aggregate objects</span></header>
+              <div class="body"><div class="list" id="models-list"></div></div>
+            </article>
+          </div>
+
+          <div class="grid subtab-panel" data-subtab-owner="explore" data-subtab-name="sessions">
+            <article class="card wide" id="sessions-card">
+              <header><h2 data-i18n="explore.sessions">Sessions</h2><span class="meta" data-i18n="explore.sessionsMeta">recent active conversations</span></header>
+              <div class="body"><div class="list" id="sessions-list"></div></div>
+            </article>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid tab-panel" data-tab-panel="settings">
+      <article class="card wide">
+        <header><h2 data-i18n="tab.settings">Settings</h2><span class="meta" data-i18n="settings.meta">control monitor capture and retention behavior</span></header>
+        <div class="body settings-grid">
+          <form id="settings-form" class="settings-form">
+            <div class="settings-fields">
+              <div class="settings-field">
+                <label for="setting-capture-prompt" data-i18n="settings.capturePromptText.label">Capture prompt text</label>
+                <label class="settings-toggle">
+                  <input id="setting-capture-prompt" name="capturePromptText" type="checkbox" />
+                  <span data-i18n="settings.capturePromptText.help">Store current input and reply previews for detail inspection.</span>
+                </label>
+              </div>
+              <div class="settings-field">
+                <label for="setting-capture-llm-payload-files" data-i18n="settings.captureLlmPayloadFiles.label">Capture LLM payload files</label>
+                <label class="settings-toggle">
+                  <input id="setting-capture-llm-payload-files" name="captureLlmPayloadFiles" type="checkbox" />
+                  <span data-i18n="settings.captureLlmPayloadFiles.help">Store file-backed system, current prompt, history, tool schema, and skills snapshots per run.</span>
+                </label>
+              </div>
+              <div class="settings-field">
+                <label for="setting-capture-diagnostic-logs" data-i18n="settings.captureDiagnosticLogs.label">Capture diagnostic logs</label>
+                <label class="settings-toggle">
+                  <input id="setting-capture-diagnostic-logs" name="captureDiagnosticLogs" type="checkbox" />
+                  <span data-i18n="settings.captureDiagnosticLogs.help">Write monitor-side receive, send, and delivery-link diagnostics to a local log file for later debugging.</span>
+                </label>
+              </div>
+              <div class="settings-field">
+                <label for="setting-optimize-future-transcript-writes" data-i18n="settings.optimizeFutureTranscriptWrites.label">Optimize future transcript writes</label>
+                <label class="settings-toggle">
+                  <input id="setting-optimize-future-transcript-writes" name="optimizeFutureTranscriptWrites" type="checkbox" />
+                  <span data-i18n="settings.optimizeFutureTranscriptWrites.help">Use plugin-side write hooks to compact future validation errors, remove assistant thinking, and clean noisy summaries before persistence. This does not rewrite existing history files.</span>
+                </label>
+              </div>
+              <div class="settings-field">
+                <label for="setting-trace-window" data-i18n="settings.recentTraceWindowMs.label">Recent trace window (seconds)</label>
+                <input id="setting-trace-window" name="recentTraceWindowMs" type="number" min="1" step="1" />
+                <div class="field-help" data-i18n="settings.recentTraceWindowMs.help">Used when correlating nearby trace events during live monitoring.</div>
+              </div>
+              <div class="settings-field">
+                <label for="setting-retention-days" data-i18n="settings.retentionDays.label">Retention days</label>
+                <input id="setting-retention-days" name="retentionDays" type="number" min="1" step="1" />
+                <div class="field-help" data-i18n="settings.retentionDays.help">Controls how long monitor rows remain before cleanup.</div>
+              </div>
+              <div class="settings-field">
+                <label for="setting-cleanup-interval" data-i18n="settings.cleanupIntervalMs.label">Cleanup interval (seconds)</label>
+                <input id="setting-cleanup-interval" name="cleanupIntervalMs" type="number" min="60" step="60" />
+                <div class="field-help" data-i18n="settings.cleanupIntervalMs.help">Minimum delay between automatic cleanup passes.</div>
+              </div>
+            </div>
+            <div class="settings-actions">
+              <button type="submit" id="settings-save" data-i18n="settings.save">Save settings</button>
+              <span class="settings-feedback" id="settings-feedback" data-i18n="settings.idle">Changes apply to new data after save.</span>
+            </div>
+          </form>
+        </div>
+      </article>
+    </section>
+      </div>
+    </div>
+  </main>
+  <script>__OPENCLAW_MONITOR_BOOTSTRAP__</script>
+  <script type="module" src="__OPENCLAW_MONITOR_BASE_PATH__/assets/app.js?v=__OPENCLAW_MONITOR_ASSET_VERSION__"></script>
+</body>
+</html>
